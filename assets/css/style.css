@@ -857,11 +857,29 @@ strong { font-weight: 600; }
 .mc-bar.is-ours { background: var(--chart-accent); }
 .mc-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text); text-align: right; }
 
+/* A wide card fills the last row when the card count leaves a gap:
+   text on the left, its chart on the right. */
+.work-card.wide {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(24px, 3vw, 40px);
+  align-content: start;
+}
+.work-card.wide { grid-template-rows: auto auto auto 1fr; }
+.work-card.wide > * { grid-column: 1; }
+.work-card.wide > .work-top { grid-column: 1 / -1; }
+.work-card.wide > .minichart { grid-column: 2; grid-row: 2 / span 3; align-self: center; margin-top: 0; }
+.work-card.wide .work-foot { margin-top: 0; align-self: end; }
+
 @media (max-width: 1040px) {
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
   .work-grid { grid-template-columns: 1fr; }
+  .work-card.wide { grid-column: auto; display: flex; }
+  .work-card.wide > .minichart { margin-top: 18px; }
+  .work-card.wide .work-foot { margin-top: auto; align-self: auto; }
   .work-card.featured { grid-template-columns: 1fr; }
 }
 
@@ -1027,6 +1045,8 @@ strong { font-weight: 600; }
   align-items: start;
 }
 .edu-card { padding: clamp(24px, 3vw, 36px); }
+/* Keep the degree card in view while the longer awards column scrolls past */
+@media (min-width: 901px) { .edu-card { position: sticky; top: calc(var(--header-h) + 24px); } }
 .edu-card .work-icon { margin-bottom: 20px; }
 .edu-when { font: 500 .75rem/1.4 var(--font-mono); color: var(--text-3); }
 .edu-card h3 { margin-top: 8px; font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.75rem, 2.6vw, 2.1rem); line-height: 1.1; }
@@ -1094,12 +1114,12 @@ strong { font-weight: 600; }
   transition: border-color .2s, transform .2s var(--ease), box-shadow .2s;
 }
 .cert-list a:hover { border-color: var(--border-strong); box-shadow: var(--shadow); transform: translateY(-1px); }
-.cert-list .cert-icon { color: var(--accent-ink); }
+.cert-list .cert-icon { flex: none; display: grid; place-items: center; color: var(--accent-ink); }
 .cert-list .cert-icon .icon { width: 22px; height: 22px; }
 .cert-text { display: flex; flex-direction: column; min-width: 0; }
 .cert-name { font-weight: 600; font-size: .9688rem; line-height: 1.35; }
 .cert-org { font-size: .8438rem; color: var(--text-2); }
-.cert-list .arrow { margin-left: auto; color: var(--text-3); width: 16px; height: 16px; }
+.cert-list .arrow { flex: none; margin-left: auto; color: var(--text-3); width: 16px; height: 16px; }
 
 @media (max-width: 900px) { .edu-awards { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .cert-list { grid-template-columns: 1fr; } }
