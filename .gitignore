@@ -2,3 +2,6 @@ Thumbs.db
 .DS_Store
 desktop.ini
 *.log
+
+# Local-only notes and saved content (never published)
+.local/

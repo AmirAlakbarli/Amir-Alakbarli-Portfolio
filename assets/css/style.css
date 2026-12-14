@@ -308,10 +308,8 @@ strong { font-weight: 600; }
   margin-right: auto;
 }
 .brand-mark { width: 30px; height: 30px; }
-.brand-mark .bm-bg { fill: #121a23; stroke: transparent; }
-[data-theme="dark"] .brand-mark .bm-bg { stroke: var(--border-strong); }
-.brand-mark .bm-br { fill: none; stroke: var(--det); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.brand-mark .bm-dot { fill: var(--seg); }
+.brand-mark .bm-bg { fill: #0d7c73; }
+.brand-mark .bm-mono { fill: #fff; }
 .brand-name { font-size: 1rem; }
 
 .site-nav ul {
