@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://amiralakbarli.github.io/sitemap.xml
+Sitemap: https://amiralakbarli.github.io/Amir-Alakbarli-Portfolio/sitemap.xml
