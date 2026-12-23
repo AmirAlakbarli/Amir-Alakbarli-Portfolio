@@ -5,10 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found — Amir Alakbarli</title>
   <meta name="robots" content="noindex">
+  <script>
+    /* Old project-site address: forward to the same page at the root address. */
+    (function (p) {
+      var b = '/Amir-Alakbarli-Portfolio';
+      if (p === b || p.indexOf(b + '/') === 0) location.replace((p.slice(b.length) || '/') + location.search + location.hash);
+    })(location.pathname);
+  </script>
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="/Amir-Alakbarli-Portfolio/favicon.svg?v=2" type="image/svg+xml">
-  <link rel="icon" href="/Amir-Alakbarli-Portfolio/favicon-32.png?v=2" sizes="32x32" type="image/png">
-  <link rel="stylesheet" href="/Amir-Alakbarli-Portfolio/assets/css/style.css">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="stylesheet" href="/assets/css/style.css">
   <script>
     (function () {
       var d = document.documentElement, t = null;
@@ -25,7 +32,7 @@
 <body>
   <header class="site-header is-scrolled">
     <div class="container header-inner">
-      <a class="brand" href="/Amir-Alakbarli-Portfolio/">
+      <a class="brand" href="/">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
           <rect class="bm-bg" width="32" height="32" rx="8"/>
           <path class="bm-mono" d="M4.16 21.75 8.2 10.25H11.26L15.3 21.75H12.66L10.86 16.15Q10.52 15.05 10.17 13.88Q9.82 12.71 9.41 11.23H10.06Q9.65 12.71 9.29 13.88Q8.94 15.05 8.59 16.15L6.73 21.75ZM6.73 19.24V17.34H12.74V19.24Z M16.7 21.75 20.74 10.25H23.8L27.84 21.75H25.2L23.4 16.15Q23.06 15.05 22.71 13.88Q22.36 12.71 21.95 11.23H22.6Q22.19 12.71 21.83 13.88Q21.48 15.05 21.13 16.15L19.27 21.75ZM19.27 19.24V17.34H25.28V19.24Z"/>
@@ -40,8 +47,8 @@
       <h1>Page not found</h1>
       <p>The page you were looking for doesn't exist or has moved. Please return to the homepage for projects, experience, publications and contact details.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="/Amir-Alakbarli-Portfolio/">Back to the homepage</a>
-        <a class="btn btn-ghost" href="/Amir-Alakbarli-Portfolio/#contact">Contact Amir</a>
+        <a class="btn btn-primary" href="/">Back to the homepage</a>
+        <a class="btn btn-ghost" href="/#contact">Contact Amir</a>
       </div>
     </div>
   </main>
