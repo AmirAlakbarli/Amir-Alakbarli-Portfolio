@@ -178,6 +178,17 @@
     });
   }
 
+  /* ---------- Printing: open every "Details" block, then restore ---------- */
+  var openedForPrint = [];
+  window.addEventListener('beforeprint', function () {
+    openedForPrint = Array.prototype.slice.call(document.querySelectorAll('details:not([open])'));
+    openedForPrint.forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener('afterprint', function () {
+    openedForPrint.forEach(function (d) { d.open = false; });
+    openedForPrint = [];
+  });
+
   /* ---------- Toast ---------- */
   var toast = document.getElementById('toast');
   var toastTimer = null;

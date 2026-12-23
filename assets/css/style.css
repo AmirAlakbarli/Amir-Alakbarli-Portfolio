@@ -719,6 +719,40 @@ strong { font-weight: 600; }
   .about-side { padding-top: 0; }
 }
 
+/* ---------- Show/hide details (native <details>, works without JS) ---------- */
+.more { margin-top: 12px; }
+.more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--text-2);
+  cursor: pointer;
+  list-style: none;
+  border-radius: 4px;
+}
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  transition: transform .2s var(--ease);
+}
+.more[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
+.more > summary:hover { color: var(--accent-ink); }
+.more > :nth-child(2) { margin-top: 8px !important; }
+/* Toggle and links share one line; opened text takes the full width */
+.award-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-top: 2px; }
+.pub-links { align-items: center; }
+.award-foot > .more, .pub-links > .more { margin-top: 0; }
+.award-foot > .more[open], .pub-links > .more[open] { flex-basis: 100%; margin-bottom: 8px; }
+
 /* ---------- Work ---------- */
 .work-grid {
   /* Equal-width cards; an incomplete last row is centred instead of leaving a hole */
@@ -1079,7 +1113,7 @@ strong { font-weight: 600; }
 .award-title { font-weight: 600; font-size: 1rem; line-height: 1.4; }
 .award-date { font: 500 .75rem/1.6 var(--font-mono); color: var(--text-3); white-space: nowrap; }
 .award-desc { margin-top: 4px; font-size: .9063rem; color: var(--text-2); line-height: 1.55; }
-.award .text-link { margin-top: 6px; font-size: .8438rem; }
+.award .text-link { font-size: .8438rem; }
 
 .certs { margin-top: clamp(48px, 6vw, 72px); }
 .cert-list {
